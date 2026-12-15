@@ -1,0 +1,305 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-texto: #1f2933;
+  --cor-suave: #616e7c;
+  --cor-borda: #d9e2ec;
+  --cor-fundo: #f5f7fa;
+  --cor-primaria: #2563eb;
+  --cor-pendente: #b45309;
+  --cor-pendente-fundo: #fef3c7;
+  --cor-concluida: #15803d;
+  --cor-concluida-fundo: #dcfce7;
+  --cor-perigo: #b91c1c;
+  --cor-perigo-fundo: #fee2e2;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.cabecalho p {
+  margin: 0;
+  color: var(--cor-suave);
+}
+
+/* Mensagens */
+.mensagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.mensagem--sucesso {
+  background: var(--cor-concluida-fundo);
+  color: var(--cor-concluida);
+}
+
+.mensagem--erro {
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo);
+}
+
+.mensagem__fechar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Indicadores */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.indicador__valor {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.indicador__rotulo {
+  color: var(--cor-suave);
+}
+
+.indicador--pendente .indicador__valor {
+  color: var(--cor-pendente);
+}
+
+.indicador--concluida .indicador__valor {
+  color: var(--cor-concluida);
+}
+
+/* Formulário */
+.tarefa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.tarefa-form label {
+  font-weight: 600;
+}
+
+.tarefa-form input,
+.tarefa-form textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.tarefa-form textarea {
+  resize: vertical;
+}
+
+.tarefa-form .botao {
+  align-self: flex-start;
+}
+
+/* Botões */
+.botao {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao--primario {
+  background: var(--cor-primaria);
+}
+
+.botao--sucesso {
+  background: var(--cor-concluida);
+}
+
+.botao--perigo {
+  background: var(--cor-perigo);
+}
+
+/* Lista */
+.lista-info {
+  padding: 1rem;
+  text-align: center;
+  color: var(--cor-suave);
+  background: #fff;
+  border: 1px dashed var(--cor-borda);
+  border-radius: 8px;
+}
+
+.tarefa-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tarefa {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-left: 5px solid var(--cor-pendente);
+  border-radius: 8px;
+}
+
+.tarefa--concluida {
+  border-left-color: var(--cor-concluida);
+  background: #f8fdf9;
+}
+
+.tarefa--concluida .tarefa__titulo {
+  text-decoration: line-through;
+  color: var(--cor-suave);
+}
+
+.tarefa__conteudo {
+  min-width: 0;
+}
+
+.tarefa__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tarefa__id {
+  color: var(--cor-suave);
+  font-size: 0.875rem;
+}
+
+.tarefa__titulo {
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.tarefa__descricao {
+  margin: 0 0 0.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tarefa__data {
+  color: var(--cor-suave);
+}
+
+.tarefa__acoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.status {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.status--pendente {
+  color: var(--cor-pendente);
+  background: var(--cor-pendente-fundo);
+}
+
+.status--concluida {
+  color: var(--cor-concluida);
+  background: var(--cor-concluida-fundo);
+}
+
+/* Telas estreitas (celular) */
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .indicador {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+
+  .indicador__valor {
+    order: 2;
+    font-size: 1.5rem;
+  }
+
+  .tarefa {
+    flex-direction: column;
+  }
+
+  .tarefa__acoes {
+    width: 100%;
+  }
+
+  .tarefa__acoes .botao {
+    flex: 1;
+  }
+}
