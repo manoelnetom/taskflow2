@@ -248,9 +248,11 @@ class TarefaControllerIntegrationTest {
     }
 
     @Test
-    void listarSemAceitarJsonRetorna406() throws Exception {
+    void listarSemAceitarJsonRetorna406ComHeaderAcceptUnico() throws Exception {
         mockMvc.perform(get(URL).accept(MediaType.TEXT_PLAIN))
-                .andExpect(status().isNotAcceptable());
+                .andExpect(status().isNotAcceptable())
+                .andExpect(header().stringValues("Accept", "application/json"))
+                .andExpect(content().string(""));
     }
 
     @Test

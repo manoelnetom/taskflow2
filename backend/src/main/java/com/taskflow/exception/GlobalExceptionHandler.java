@@ -59,9 +59,12 @@ public class GlobalExceptionHandler {
 
     private ResponseEntity<ErroResponse> tratarErroHttp(ErrorResponse erroHttp) {
         HttpStatus status = HttpStatus.valueOf(erroHttp.getStatusCode().value());
-        return ResponseEntity.status(status)
-                .headers(erroHttp.getHeaders())
-                .body(ErroResponse.de(status, mensagemPara(status)));
+        ResponseEntity.BodyBuilder resposta = ResponseEntity.status(status).headers(erroHttp.getHeaders());
+        if (status == HttpStatus.NOT_ACCEPTABLE) {
+            // O cliente não aceita JSON: não há corpo que possa ser enviado.
+            return resposta.build();
+        }
+        return resposta.body(ErroResponse.de(status, mensagemPara(status)));
     }
 
     private static String mensagemPara(HttpStatus status) {
