@@ -93,7 +93,7 @@ cd backend
 ./mvnw test
 ```
 
-São 31 testes automatizados:
+São 33 testes automatizados:
 
 - **Unitários** (`TarefaServiceTest`): regras de negócio do `TarefaService` — criação como
   `PENDENTE`, conclusão, tarefa já concluída, exclusão e tarefa inexistente.
@@ -112,7 +112,8 @@ Base: `http://localhost:8080/api` · formato JSON · CORS liberado para `http://
 | `DELETE` | `/api/tarefas/{id}` | Excluir tarefa | `204` | `400`, `404` |
 
 Requisições fora do contrato também recebem o código adequado: `404` (rota inexistente),
-`405` (método não suportado) e `415` (tipo de conteúdo não suportado).
+`405` (método não suportado), `406` (cliente não aceita JSON; sem corpo e sem efeito colateral)
+e `415` (tipo de conteúdo não suportado).
 
 **Exemplo — cadastrar**
 

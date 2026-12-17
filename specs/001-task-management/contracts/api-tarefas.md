@@ -79,12 +79,19 @@ Sem corpo de requisição.
 ## Erros genéricos
 
 Valem para qualquer requisição fora do contrato acima. Todos retornam `ErroResponse` com
-`erros` vazio.
+`erros` vazio, exceto o `406`.
+
+**Sobre o 406**: a API só produz JSON. Se o cliente declara no `Accept` que não aceita JSON, não
+há como enviar um `ErroResponse`; a resposta vem sem corpo, com o header `Accept` indicando o
+tipo aceito (`application/json`). A requisição é recusada **antes** de ser processada: um
+`POST /api/tarefas` com 406 não cadastra a tarefa. Um `Accept` que inclua JSON entre as opções
+(ex.: `text/plain, application/json;q=0.1`) é atendido normalmente.
 
 | Status | Quando | `mensagem` | Exemplo |
 |---|---|---|---|
 | `404 Not Found` | rota inexistente | `"Recurso não encontrado"` | `GET /api/xyz` |
 | `405 Method Not Allowed` | método HTTP não suportado no caminho; header `Allow` lista os métodos aceitos | `"Método HTTP não suportado"` | `GET /api/tarefas/1` → `Allow: DELETE`; `PUT /api/tarefas` |
+| `406 Not Acceptable` | o header `Accept` da requisição não aceita JSON | *sem corpo* (ver nota abaixo) | `GET /api/tarefas` com `Accept: text/plain` |
 | `415 Unsupported Media Type` | corpo do POST com `Content-Type` diferente de `application/json` | `"Tipo de conteúdo não suportado"` | `POST /api/tarefas` com `text/plain` |
 | `500 Internal Server Error` | falha inesperada | `"Erro interno. Tente novamente mais tarde."` (sem detalhes internos) | — |
 

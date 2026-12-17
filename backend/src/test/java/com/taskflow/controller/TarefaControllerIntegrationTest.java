@@ -10,6 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -232,6 +233,24 @@ class TarefaControllerIntegrationTest {
                 .andExpect(status().isUnsupportedMediaType())
                 .andExpect(jsonPath("$.status").value(415))
                 .andExpect(jsonPath("$.mensagem").value("Tipo de conteúdo não suportado"));
+    }
+
+    @Test
+    void cadastrarSemAceitarJsonRetorna406ENaoGravaTarefa() throws Exception {
+        mockMvc.perform(post(URL)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .accept(MediaType.TEXT_PLAIN)
+                        .content("{\"titulo\":\"Comprar pão\"}"))
+                .andExpect(status().isNotAcceptable())
+                .andExpect(header().doesNotExist("Location"));
+
+        assertThat(tarefaRepository.count()).isZero();
+    }
+
+    @Test
+    void listarSemAceitarJsonRetorna406() throws Exception {
+        mockMvc.perform(get(URL).accept(MediaType.TEXT_PLAIN))
+                .andExpect(status().isNotAcceptable());
     }
 
     @Test

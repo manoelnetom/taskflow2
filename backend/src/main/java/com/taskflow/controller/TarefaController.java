@@ -4,6 +4,7 @@ import com.taskflow.dto.TarefaRequest;
 import com.taskflow.dto.TarefaResponse;
 import com.taskflow.service.TarefaService;
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +20,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/tarefas")
+@RequestMapping(path = "/api/tarefas", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TarefaController {
 
     private final TarefaService tarefaService;
