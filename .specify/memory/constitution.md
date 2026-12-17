@@ -1,32 +1,3 @@
-<!--
-Sync Impact Report
-==================
-Version change: (template, sem versão) → 1.0.0
-Bump rationale: ratificação inicial — todos os placeholders substituídos por conteúdo concreto.
-
-Modified principles (template → novo título):
-  - [PRINCIPLE_1_NAME] → I. Simplicidade
-  - [PRINCIPLE_2_NAME] → II. Separação de Responsabilidades (Backend × Frontend)
-  - [PRINCIPLE_3_NAME] → III. Arquitetura em Camadas no Backend
-  - [PRINCIPLE_4_NAME] → IV. Código Limpo
-  - [PRINCIPLE_5_NAME] → V. Validação de Entrada
-
-Added sections:
-  - Princípios VI a X (API REST, Persistência Relacional com JPA, Testabilidade,
-    Interface Objetiva, Desenvolvimento Incremental)
-  - Restrições do Projeto (substitui [SECTION_2_NAME])
-  - Fluxo de Desenvolvimento e Portões de Qualidade (substitui [SECTION_3_NAME])
-
-Removed sections: nenhuma
-
-Dependent templates (lidos em tempo de execução, não modificados por este comando):
-  - .specify/templates/plan-template.md — "Constitution Check" deve verificar os princípios I–X
-  - .specify/templates/spec-template.md — escopo limitado ao especificado (Princípio X)
-  - .specify/templates/tasks-template.md — tarefas de teste para regras de negócio (Princípio VIII)
-
-Follow-up TODOs: nenhum
--->
-
 # TaskFlow Constitution
 
 TaskFlow é uma aplicação Web para gerenciamento simples de tarefas. Esta Constituição é a
