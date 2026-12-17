@@ -78,9 +78,29 @@ Sem corpo de requisição.
 
 ## Erros genéricos
 
-| Status | Quando |
-|---|---|
-| `500 Internal Server Error` | falha inesperada; `ErroResponse` com mensagem genérica, sem detalhes internos |
+Valem para qualquer requisição fora do contrato acima. Todos retornam `ErroResponse` com
+`erros` vazio.
+
+| Status | Quando | `mensagem` | Exemplo |
+|---|---|---|---|
+| `404 Not Found` | rota inexistente | `"Recurso não encontrado"` | `GET /api/xyz` |
+| `405 Method Not Allowed` | método HTTP não suportado no caminho; header `Allow` lista os métodos aceitos | `"Método HTTP não suportado"` | `GET /api/tarefas/1` → `Allow: DELETE`; `PUT /api/tarefas` |
+| `415 Unsupported Media Type` | corpo do POST com `Content-Type` diferente de `application/json` | `"Tipo de conteúdo não suportado"` | `POST /api/tarefas` com `text/plain` |
+| `500 Internal Server Error` | falha inesperada | `"Erro interno. Tente novamente mais tarde."` (sem detalhes internos) | — |
+
+Exemplo 405:
+
+```json
+{
+  "status": 405,
+  "mensagem": "Método HTTP não suportado",
+  "erros": [],
+  "timestamp": "2026-12-15T18:38:19"
+}
+```
+
+Note que o `404` de rota inexistente (`"Recurso não encontrado"`) é diferente do `404` de tarefa
+inexistente nos endpoints de concluir e excluir (`"Tarefa não encontrada"`).
 
 ## Fora do contrato (não implementar)
 
